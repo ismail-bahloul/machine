@@ -41,4 +41,6 @@ systemctl --user restart pipewire wireplumber pipewire-pulse
   interfaces are locked onto a rigid floor.
 - `52-ryzen-quantum.conf` (WirePlumber): forces `256` on the internal Ryzen
   sound card (`alsa_{output,input}.pci-0000_07_00.6.*`) only; 64 causes
-  underruns there. Adjust `node.quantum.min/max` to test other values.
+  underruns there. Uses `node.force-quantum` (the ALSA driver ignores
+  `node.quantum.min/max`); adjust it to test other values, then
+  `systemctl --user restart wireplumber`.
