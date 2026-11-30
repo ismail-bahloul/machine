@@ -9,14 +9,8 @@ The portable layer (shell, prompt, terminal, git, gh) lives in
 
 ```mermaid
 flowchart TD
-    Base["Bootable CachyOS"] --> Packages["Packages"]
-    Packages --> Portable["Portable dotfiles"]
-    Portable --> Home["Machine home config"]
-    Home --> Etc["/etc files"]
-    Etc --> Services["Services"]
-    Services --> Boot["Boot and VFIO"]
-    Boot --> Snapshots["Snapshots"]
-    Snapshots --> Verify["Verify"]
+    Base["Base and packages"] --> Home["Home and /etc"]
+    Home --> Boot["Boot, snapshots and checks"]
 ```
 
 ## Layout

@@ -1,23 +1,19 @@
-# optional — non appliqué par défaut
+# optional: not applied by default
 
-Ces éléments ne sont pas nécessaires à une machine qui démarre et qui sert au
-quotidien. Ils sont ici pour ne pas les perdre. Les scripts d'origine
-(`run_once_02`, `run_once_08`, `run_once_09`, `run_onchange_07`,
-`run_onchange_13`, `run_onchange_03`) restent dans l'ancien `dotfiles-machine`
-(tag `v2-full`) ;
-l'intention est de taguer cet état `v2-full` avant de l'archiver.
+These items are not needed for a machine that boots and works every day. They
+are kept so they are not lost. The old automation scripts live in the v2-full
+tag.
 
-| Élément | Fichier | À faire |
+| Item | File | What to do |
 |---|---|---|
-| Material You | `material-you.md` | `kde-material-you-colors` + config du hook |
-| Plasmoids | `plasmoids.md` | salatprayertime + thermalmonitor |
-| KDE settings | `kde-settings.md` | ancien `run_once_08` (kwriteconfig6) |
-| Wine | `wine.md` | ancien `run_once_02` (wine-staging 9.21) |
-| Looking Glass | `looking-glass.md` | paquets + tmpfile + client.ini |
-| omenctl | `omenctl.md` | repo séparé + units/udev |
-| Probes / ollama | `../system/optional/etc/systemd/system/` | units à activer à la main |
-| `.add-vfio-entry` | `bin/.add-vfio-entry` | helper pour ajouter l'entrée VFIO |
+| Material You | material-you.md | kde-material-you-colors and the hook config |
+| Plasmoids | plasmoids.md | salatprayertime and thermalmonitor |
+| KDE settings | kde-settings.md | the old kwriteconfig6 script |
+| Wine | wine.md | the old wine-staging 9.21 setup |
+| Looking Glass | looking-glass.md | packages, tmpfile and client.ini |
+| omenctl | omenctl.md | separate repository, units and udev |
+| Probes and ollama | ../system/optional/etc/systemd/system/ | enable by hand |
+| VFIO helper | bin/.add-vfio-entry | add the VFIO entry |
 
-Le helper `.add-vfio-entry` est l'ancien parseur de `limine.conf`. La
-procédure supportée est dans `../boot/README.md` ; le helper reste utile si tu
-veux automatiser l'ajout.
+The VFIO helper is the old limine.conf parser. The supported procedure is in
+`../boot/README.md`; the helper is still useful to automate the entry.
