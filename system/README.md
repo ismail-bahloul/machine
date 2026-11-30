@@ -1,12 +1,7 @@
 # system
 
-Three levels, from safe to manual.
-
-```mermaid
-flowchart TD
-    Etc["etc: copy"] --> Ref["etc-reference: read first"]
-    Ref --> Opt["optional: enable by hand"]
-```
+Three levels, from safe to manual: copy `etc/` as is, read `etc-reference/`
+first, and enable `optional/` by hand.
 
 ## etc: copy as is
 

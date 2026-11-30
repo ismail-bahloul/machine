@@ -1,6 +1,6 @@
 # optional: not applied by default
 
-These items are not needed for a machine that boots and works every day. They
+Nothing here is needed for a machine that boots and works every day. The files
 are kept so they are not lost. The old automation scripts live in the v2-full
 tag.
 

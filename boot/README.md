@@ -1,10 +1,7 @@
 # boot: Limine and VFIO
 
-```mermaid
-flowchart LR
-    Normal["Normal entry"] --> Nvidia["nvidia"]
-    VFIO["VFIO entry"] --> VM["Windows VM"]
-```
+The normal entry drives the dGPU with nvidia. The VFIO entry binds it to
+vfio-pci for the Windows VM.
 
 ## Files
 

@@ -1,11 +1,7 @@
 # packages
 
-Snapshots of what was installed, not a curated list.
-
-```mermaid
-flowchart LR
-    Snap["Snapshots"] --> Install["Prune, install, verify"]
-```
+Snapshots of what was installed, not a curated list. Restore order: prune the
+snapshots, install, then verify.
 
 repo.txt covers the base of this machine too (linux-cachyos, chwd, limine,
 plasma-desktop, paru, chezmoi). install.sh installs it; the configuration

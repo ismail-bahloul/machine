@@ -7,11 +7,8 @@ NVIDIA, KDE) stays manual.
 The portable layer (shell, prompt, terminal, git, gh) lives in
 [dotfiles](https://github.com/ismail-bahloul/dotfiles).
 
-```mermaid
-flowchart TD
-    Base["Base and packages"] --> Home["Home and /etc"]
-    Home --> Boot["Boot, snapshots and checks"]
-```
+Restore order: base, packages, home, /etc, services, boot and VFIO, snapshots,
+then verify.
 
 ## Layout
 
