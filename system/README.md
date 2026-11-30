@@ -47,7 +47,7 @@ Ils sont là pour la référence, pas pour un `rsync` aveugle :
 
 | Fichier | Pourquoi |
 |---|---|
-| `fstab` | UUID/subvolumes ; la première ligne (`New Partition …`) semble être un résidu, vérifie-la. |
+| `fstab` | UUID/subvolumes. Le résidu « New Partition » a été retiré ; le Crucial X8 n'a pas d'entrée auto. |
 | `pacman.conf` | dépôts CachyOS + multilib ; adapte les miroirs. |
 | `mkinitcpio.conf` | `MODULES=(vfio_pci …)` et `HOOKS=(… plymouth …)` ; redondant avec `50-vfio.conf`. |
 | `limine-snapper-sync.conf` | `MAX_SNAPSHOT_ENTRIES=8`, `EXCLUDE_SNAPSHOT_ENTRIES="Windows*, windows*"`. |
@@ -59,6 +59,28 @@ Ils sont là pour la référence, pas pour un `rsync` aveugle :
 | `ufw/user.rules`, `ufw/user6.rules` | règles firewall, réseau-specific. |
 | `libvirt/network.conf` | généré par libvirt. |
 | `sudoers.d/99-wheel-nopasswd` | `%wheel ALL=(ALL) NOPASSWD: ALL` : décision de sécurité. À copier en 0440 : `sudo install -Dm0440 system/etc-reference/sudoers.d/99-wheel-nopasswd /etc/sudoers.d/99-wheel-nopasswd`. |
+
+## Services optionnels
+
+Libvirt, si tu l'utilises :
+
+```bash
+for drv in qemu interface network nodedev nwfilter secret storage; do
+  sudo systemctl enable --now "virt${drv}d.socket"
+done
+sudo systemctl enable --now virtlogd.socket virtlockd.socket
+```
+
+Optionnels CachyOS : `ananicy-cpp.service`, `dmemcg-booster-system.service`,
+`cachyos-iw-set-regdomain.path`, `cachyos-rate-mirrors.timer`,
+`paccache.timer`, `fstrim.timer`, `ollama.service`.
+
+`power-profiles-daemon` est masqué. Sans omenctl :
+
+```bash
+sudo systemctl unmask power-profiles-daemon.service
+sudo systemctl enable --now power-profiles-daemon.service
+```
 
 ## `optional/` — units de recherche/optionnelles
 
