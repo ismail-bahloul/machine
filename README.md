@@ -143,7 +143,7 @@ Puis relis et copie **à la main** ce dont tu as besoin depuis
 
 | Fichier | Note |
 |---|---|
-| `fstab` | UUID/subvolumes à adapter. La première ligne (`New Partition …`) semble être un résidu : vérifie-la. |
+| `fstab` | UUID/subvolumes à adapter. Le résidu « New Partition » a été retiré ; le Crucial X8 (UUID `EFEE-FD16`) n'a pas d'entrée auto. |
 | `pacman.conf` | dépôts CachyOS + multilib ; adapte si tes miroirs changent. |
 | `mkinitcpio.conf` | contient déjà `MODULES=(vfio_pci …)` ; si tu utilises le drop-in `50-vfio.conf`, ne garde pas les deux. |
 | `limine-snapper-sync.conf` | `MAX_SNAPSHOT_ENTRIES=8`, `EXCLUDE_SNAPSHOT_ENTRIES="Windows*, windows*"`. |

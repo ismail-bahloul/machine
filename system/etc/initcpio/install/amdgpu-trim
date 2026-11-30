@@ -17,26 +17,50 @@
 # /sys/kernel/debug/dri/*/amdgpu_firmware_info lists the blocks it uses (ME, PFP,
 # CE, MEC, RLC, SDMA, VCN, DMCUB, ASD, TA) and each exists as renoir_*.bin here.
 #
-# Must run after the 'kms' hook.
+# HOW IT TRIMS: mkinitcpio 42 processes `MODULES=` in parse_config(), *after*
+# every build() hook. Deleting files from $BUILDROOT in build() is therefore a
+# no-op -- the firmware is copied later. This hook is sourced last, so instead
+# it wraps add_firmware() and drops the unreachable amdgpu paths as they are
+# added. amdgpu stays in MODULES= (drop-in 30-amdgpu-early.conf) for early KMS.
+#
+# Fragile by design: re-check the image after a mkinitcpio upgrade with
+# `lsinitcpio -a` (early CPIO stays ~7.5 MiB, image ~28 MiB). If that regresses,
+# the add_firmware()/parse_config() contract moved again.
 
 help() {
     cat <<HELPEOF
 Drops the non-APU amdgpu firmware from the image, keeping renoir/green_sardine/
 cezanne/lucienne/barcelo. Machine-specific: it assumes the iGPU is a GC 9.0 APU.
-Must run after the 'kms' hook.
+It works by wrapping add_firmware(), so it must be the last hook.
 HELPEOF
 }
 
-build() {
-    local d base
-    for d in "$BUILDROOT"/usr/lib/firmware/amdgpu/*; do
-        [ -e "$d" ] || continue
-        base="${d##*/}"
-        case "$base" in
-            renoir_*|green_sardine_*|cezanne_*|lucienne_*|barcelo_*)
-                : ;;                        # this platform's APU firmware - keep
-            *)
-                rm -f "$d" ;;               # every other ASIC - cannot be loaded here
+# Capture the real add_firmware() once: mkinitcpio -P may source this hook again
+# for each preset, and must not wrap the wrapper.
+if ! declare -F _amdgpu_trim_add_firmware >/dev/null; then
+    eval "$(declare -f add_firmware | sed '1s/^add_firmware/_amdgpu_trim_add_firmware/')"
+fi
+
+add_firmware() {
+    local fw base rc=0
+    for fw; do
+        case "$fw" in
+            amdgpu/*)
+                base="${fw##*/}"
+                base="${base%.zst}"
+                case "$base" in
+                    renoir_*|green_sardine_*|cezanne_*|lucienne_*|barcelo_*) ;;
+                    *) continue ;;
+                esac
+                ;;
         esac
+        _amdgpu_trim_add_firmware "$fw" || rc=$?
     done
+    return "$rc"
+}
+
+build() {
+    # Nothing to build here: the filtering happens in add_firmware() above,
+    # when parse_config() expands MODULES= after this hook has been sourced.
+    :
 }
